@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biografía de Iván Cornejo, cantante y compositor estadounidense de origen mexicano">
+    <meta name="author" content="Proyecto Escolar">
+    <title>Iván Cornejo - Biografía</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1c1c1c 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid #ffcc00;
+        }
+
+        h1 {
+            color: #ffcc00;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        h1:hover {
+            transform: scale(1.05);
+        }
+
+        .subtitle {
+            color: #b3b3b3;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        img {
+            width: 250px;
+            max-width: 90%;
+            border-radius: 15px;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 8px 16px rgba(255, 204, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid #ffcc00;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(255, 204, 0, 0.4);
+        }
+
+        main {
+            flex: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 20px;
+        }
+
+        section {
+            padding: 25px;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffcc00;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.1);
+        }
+
+        h2 {
+            color: #ffcc00;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '♪';
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #d0d0d0;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 204, 0, 0.1);
+            border-left: 3px solid #ffcc00;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #e0e0e0;
+        }
+
+        li:hover {
+            background: rgba(255, 204, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        li::before {
+            content: '▶ ';
+            color: #ffcc00;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            text-align: center;
+            padding: 20px;
+            border-top: 3px solid #ffcc00;
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 204, 0, 0.2);
+        }
+
+        button:hover {
+            background-color: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 204, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .toggle-info {
+            font-size: 0.9rem;
+            color: #999;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            img {
+                width: 200px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            img {
+                width: 150px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        /* Accesibilidad */
+        a:focus,
+        button:focus {
+            outline: 2px solid #ffcc00;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Iván Cornejo</h1>
+        <p class="subtitle">Cantante y Compositor Estadounidense de Origen Mexicano</p>
+    </header>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Ivan_Cornejo.jpg/640px-Ivan_Cornejo.jpg" alt="Iván Cornejo - Cantante de regional mexicano">
+
+    <main>
+        <section id="biografia">
+            <h2>Biografía</h2>
+            <p>
+                Iván Cornejo es un cantante y compositor estadounidense de origen mexicano. 
+                Es uno de los artistas jóvenes más populares del regional mexicano, ganando 
+                reconocimiento en plataformas digitales y en la industria musical latina. 
+                Su música refleja la tradición del regional mexicano con un toque moderno 
+                que ha cautivado a millones de seguidores.
+            </p>
+        </section>
+
+        <section id="canciones">
+            <h2>Canciones Populares</h2>
+            <ul>
+                <li>Está Dañada</li>
+                <li>Perro Abandonado</li>
+                <li>Aquí Te Espero</li>
+                <li>La Curiosidad</li>
+            </ul>
+        </section>
+
+        <section id="datos">
+            <h2>Datos Curiosos</h2>
+            <p>
+                Comenzó a tocar guitarra desde joven y ganó popularidad gracias a las redes sociales, 
+                especialmente en plataformas como TikTok e Instagram. Su dedicación a la música y su 
+                auténtico estilo regional mexicano lo han convertido en una figura influyente entre 
+                el público joven latinoamericano.
+            </p>
+            <button onclick="mostrarMasInfo()">Mostrar más información</button>
+            <p id="infoAdicional" class="hidden" style="margin-top: 15px; font-style: italic; color: #b3b3b3;">
+                Sus canciones frecuentemente hablan sobre temas emocionales como el amor perdido y 
+                la resiliencia, resonando con la experiencia de muchos jóvenes en la comunidad latina.
+            </p>
+        </section>
+
+        <section class="button-group">
+            <button onclick="cambiarTema()">🌙 Cambiar Tema</button>
+            <button onclick="subirAlInicio()">⬆️ Volver al Inicio</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 - Página creada para proyecto escolar</p>
+        <p id="año"></p>
+    </footer>
+
+    <script>
+        // Modo oscuro/claro
+        let temaOscuro = true;
+
+        function cambiarTema() {
+            temaOscuro = !temaOscuro;
+            const body = document.body;
+            
+            if (temaOscuro) {
+                body.style.background = 'linear-gradient(135deg, #1c1c1c 0%, #2d2d2d 100%)';
+            } else {
+                body.style.background = 'linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)';
+                body.style.color = '#333';
+            }
+        }
+
+        // Mostrar más información
+        function mostrarMasInfo() {
+            const info = document.getElementById('infoAdicional');
+            info.classList.toggle('hidden');
+            event.target.textContent = info.classList.contains('hidden') 
+                ? 'Mostrar más información' 
+                : 'Ocultar información';
+        }
+
+        // Scroll suave al inicio
+        function subirAlInicio() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Año actual en el pie de página
+        document.getElementById('año').textContent = `Año actual: ${new Date().getFullYear()}`;
+
+        // Animación al cargar
+        window.addEventListener('load', function() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach((section, index) => {
+                setTimeout(() => {
+                    section.style.animation = 'fadeIn 0.6s ease-in';
+                }, index * 100);
+            });
+        });
+
+        // Keyframes animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
